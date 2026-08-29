@@ -1,0 +1,63 @@
+{
+  "name": "@machine202502/di",
+  "version": "1.0.0",
+  "description": "Type-driven dependency injection: abstract containers, replaceable implementations and disposable resources",
+  "keywords": [
+    "di",
+    "dependency-injection",
+    "ioc",
+    "container",
+    "typescript"
+  ],
+  "license": "0BSD",
+  "author": "machine202502 <machine202502@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./scope": {
+      "types": "./dist/scope.d.ts",
+      "default": "./dist/scope.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "example:main": "tsx examples/main.ts",
+    "example:scope": "tsx examples/scope.ts",
+    "format": "prettier --write .",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.16.1",
+    "@swc/jest": "^0.2.39",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.4.0",
+    "express": "^5.2.1",
+    "jest": "^30.5.0",
+    "prettier": "^3.9.6",
+    "sqlite3": "^6.0.1",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dependency-graph": "^1.0.0"
+  }
+}
